@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منقذك -O</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./CSS/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="./images/heart.png">
+    
+</head>
+<body>
+    <!-- Header -->
+    <header class="app-header">
+        <div class="header-content">
+            <div class="app-logo">
+                <i class="fas fa-hospital-alt"></i>
+                <span>نظام منقذك -O</span>
+            </div>
+            <p class="app-description">الرجاء إدخال البيانات الطبية المطلوبة بدقة للحصول على أفضل رعاية صحية</p>
+        </div>
+    </header>
+    
+    <div class="container">
+        <!-- Success Message -->
+        <div id="successMessage" class="success-message">
+            <i class="fas fa-check-circle"></i> تم حفظ البيانات وإرسالها بنجاح
+        </div>
+
+        <!-- Hidden iframe for WhatsApp API -->
+        <iframe id="whatsappIframe" class="whatsapp-iframe"></iframe>
+
+        <form id="medicalForm">
+            <div class="data-entry-container">
+                <!-- First Name -->
+                <div class="data-card">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i class="fas fa-user"></i>
+                            الاسم الأول
+                        </h3>
+                        <span class="card-required">مطلوب</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="input-group">
+                            <label for="firstName" class="input-label">الاسم الأول</label>
+                            <input type="text" id="firstName" class="input-field" placeholder="أدخل الاسم الأول" required>
+                            <div id="firstNameError" class="error-message">الرجاء إدخال الاسم الأول</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Last Name -->
+                <div class="data-card">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i class="fas fa-user"></i>
+                            الاسم الثاني
+                        </h3>
+                        <span class="card-required">مطلوب</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="input-group">
+                            <label for="lastName" class="input-label">الاسم الثاني</label>
+                            <input type="text" id="lastName" class="input-field" placeholder="أدخل الاسم الثاني" required>
+                            <div id="lastNameError" class="error-message">الرجاء إدخال الاسم الثاني</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Chronic Diseases -->
+                <div class="data-card">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i class="fas fa-heartbeat"></i>
+                            الأمراض المزمنة
+                        </h3>
+                        <span class="card-required">مطلوب</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="input-group">
+                            <label for="chronicDiseases" class="input-label">هل تعاني من أي أمراض مزمنة؟</label>
+                            <select id="chronicDiseases" class="select-field" required>
+                                <option value="" selected disabled>اختر الإجابة</option>
+                                <option value="no">لا</option>
+                                <option value="yes">نعم</option>
+                            </select>
+                            <div id="chronicDiseasesError" class="error-message">هذا الحقل مطلوب</div>
+                        </div>
+                        
+                        <div class="input-group" id="chronicDetailsGroup" style="display: none;">
+                            <label for="chronicDetails" class="input-label">الرجاء ذكر الأمراض والعلاجات</label>
+                            <textarea id="chronicDetails" class="input-field" placeholder="مثال: أعاني من السكري النوع الثاني وأتناول ميتفورمين 500 مجم مرتين يوميًا"></textarea>
+                            <div id="chronicDetailsError" class="error-message">الرجاء إدخال تفاصيل الأمراض المزمنة</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Previous Surgeries -->
+                <div class="data-card">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i class="fas fa-procedures"></i>
+                            العمليات السابقة
+                        </h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="input-group">
+                            <label for="previousSurgeries" class="input-label">هل أجريت أي عمليات جراحية سابقة؟</label>
+                            <select id="previousSurgeries" class="select-field" required>
+                                <option value="" selected disabled>اختر الإجابة</option>
+                                <option value="no">لا</option>
+                                <option value="yes">نعم</option>
+                            </select>
+                            <div id="previousSurgeriesError" class="error-message">هذا الحقل مطلوب</div>
+                        </div>
+                        
+                        <div class="input-group" id="surgeryDetailsGroup" style="display: none;">
+                            <label for="surgeryDetails" class="input-label">تفاصيل العمليات والعلاجات الحالية</label>
+                            <textarea id="surgeryDetails" class="input-field" placeholder="مثال: قمت بعملية قلب مفتوح عام 2018 وأتناول وارفارين 5 مجم يوميًا"></textarea>
+                            <div id="surgeryDetailsError" class="error-message">الرجاء إدخال تفاصيل العمليات</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Blood Type -->
+                <div class="data-card">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i class="fas fa-tint"></i>
+                            فصيلة الدم
+                        </h3>
+                        <span class="card-required">مطلوب</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="input-group">
+                            <label class="input-label">اختر فصيلة الدم</label>
+                            <div class="blood-type-selector">
+                                <div class="blood-type-option">
+                                    <input type="radio" id="bloodA+" name="bloodType" value="A+" class="blood-type-input" required>
+                                    <label for="bloodA+" class="blood-type-label">A+</label>
+                                </div>
+                                <div class="blood-type-option">
+                                    <input type="radio" id="bloodA-" name="bloodType" value="A-" class="blood-type-input">
+                                    <label for="bloodA-" class="blood-type-label">A-</label>
+                                </div>
+                                <div class="blood-type-option">
+                                    <input type="radio" id="bloodB+" name="bloodType" value="B+" class="blood-type-input">
+                                    <label for="bloodB+" class="blood-type-label">B+</label>
+                                </div>
+                                <div class="blood-type-option">
+                                    <input type="radio" id="bloodB-" name="bloodType" value="B-" class="blood-type-input">
+                                    <label for="bloodB-" class="blood-type-label">B-</label>
+                                </div>
+                                <div class="blood-type-option">
+                                    <input type="radio" id="bloodAB+" name="bloodType" value="AB+" class="blood-type-input">
+                                    <label for="bloodAB+" class="blood-type-label">AB+</label>
+                                </div>
+                                <div class="blood-type-option">
+                                    <input type="radio" id="bloodAB-" name="bloodType" value="AB-" class="blood-type-input">
+                                    <label for="bloodAB-" class="blood-type-label">AB-</label>
+                                </div>
+                                <div class="blood-type-option">
+                                    <input type="radio" id="bloodO+" name="bloodType" value="O+" class="blood-type-input">
+                                    <label for="bloodO+" class="blood-type-label">O+</label>
+                                </div>
+                                <div class="blood-type-option">
+                                    <input type="radio" id="bloodO-" name="bloodType" value="O-" class="blood-type-input">
+                                    <label for="bloodO-" class="blood-type-label">O-</label>
+                                </div>
+                            </div>
+                            <div id="bloodTypeError" class="error-message">الرجاء اختيار فصيلة الدم</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Relapses -->
+                <div class="data-card">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i class="fas fa-file-medical"></i>
+                            الانتكاسات الصحية
+                        </h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="input-group">
+                            <label for="healthRelapses" class="input-label">هل تعرضت لأي انتكاسات صحية؟</label>
+                            <select id="healthRelapses" class="select-field" required>
+                                <option value="" selected disabled>اختر الإجابة</option>
+                                <option value="no">لا</option>
+                                <option value="yes">نعم</option>
+                            </select>
+                            <div id="healthRelapsesError" class="error-message">هذا الحقل مطلوب</div>
+                        </div>
+                        
+                        <div class="input-group" id="relapseDetailsGroup" style="display: none;">
+                            <label for="relapseDetails" class="input-label">تفاصيل الانتكاسات والعلاجات</label>
+                            <textarea id="relapseDetails" class="input-field" placeholder="مثال: تعرضت لجلطة دماغية عام 2020 وأتناول أسبرين 81 مجم يوميًا"></textarea>
+                            <div id="relapseDetailsError" class="error-message">الرجاء إدخال تفاصيل الانتكاسات</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Disabilities -->
+                <div class="data-card">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i class="fas fa-wheelchair"></i>
+                            الإعاقات
+                        </h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="input-group">
+                            <label for="disabilities" class="input-label">هل لديك أي إعاقات؟</label>
+                            <select id="disabilities" class="select-field" required>
+                                <option value="" selected disabled>اختر الإجابة</option>
+                                <option value="no">لا</option>
+                                <option value="yes">نعم</option>
+                            </select>
+                            <div id="disabilitiesError" class="error-message">هذا الحقل مطلوب</div>
+                        </div>
+                        
+                        <div class="input-group" id="disabilityDetailsGroup" style="display: none;">
+                            <label for="disabilityDetails" class="input-label">تفاصيل الإعاقة</label>
+                            <textarea id="disabilityDetails" class="input-field" placeholder="مثال: أعاني من شلل نصفي في الجانب الأيمن منذ الولادة"></textarea>
+                            <div id="disabilityDetailsError" class="error-message">الرجاء إدخال تفاصيل الإعاقة</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Health Insurance -->
+                <div class="data-card">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i class="fas fa-shield-alt"></i>
+                            التأمين الصحي
+                        </h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="input-group">
+                            <label for="insuranceProvider" class="input-label">مقدم خدمة التأمين الصحي</label>
+                            <input type="text" id="insuranceProvider" class="input-field" placeholder="مثال: مستشفى ناصر">
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="insuranceNumber" class="input-label">رقم بوليصة التأمين (إن وجد)</label>
+                            <input type="text" id="insuranceNumber" class="input-field" placeholder="رقم البوليصة">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Allergies -->
+                <div class="data-card">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i class="fas fa-allergies"></i>
+                            الحساسية
+                        </h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="input-group">
+                            <label for="hasAllergies" class="input-label">هل لديك حساسية من أي أدوية أو أطعمة؟</label>
+                            <select id="hasAllergies" class="select-field" required>
+                                <option value="" selected disabled>اختر الإجابة</option>
+                                <option value="no">لا</option>
+                                <option value="yes">نعم</option>
+                            </select>
+                            <div id="hasAllergiesError" class="error-message">هذا الحقل مطلوب</div>
+                        </div>
+                        
+                        <div class="input-group" id="allergyDetailsGroup" style="display: none;">
+                            <label for="allergyDetails" class="input-label">تفاصيل الحساسية</label>
+                            <textarea id="allergyDetails" class="input-field" placeholder="مثال: حساسية من البنسلين (تسبب طفح جلدي)"></textarea>
+                            <div id="allergyDetailsError" class="error-message">الرجاء إدخال تفاصيل الحساسية</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Infectious Diseases -->
+                <div class="data-card">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i class="fas fa-virus"></i>
+                            الأمراض المعدية
+                        </h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="input-group">
+                            <label for="infectiousDiseases" class="input-label">هل لديك أي أمراض معدية معروفة؟</label>
+                            <select id="infectiousDiseases" class="select-field" required>
+                                <option value="" selected disabled>اختر الإجابة</option>
+                                <option value="no">لا</option>
+                                <option value="yes">نعم</option>
+                            </select>
+                            <div id="infectiousDiseasesError" class="error-message">هذا الحقل مطلوب</div>
+                        </div>
+                        
+                        <div class="input-group" id="diseaseDetailsGroup" style="display: none;">
+                            <label for="diseaseDetails" class="input-label">تفاصيل الأمراض المعدية</label>
+                            <textarea id="diseaseDetails" class="input-field" placeholder="مثال: التهاب كبدي فيروسي نوع ب"></textarea>
+                            <div id="diseaseDetailsError" class="error-message">الرجاء إدخال تفاصيل الأمراض المعدية</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Vaccinations -->
+                <div class="data-card">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i class="fas fa-syringe"></i>
+                            التطعيمات
+                        </h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="input-group">
+                            <label for="hasVaccinations" class="input-label">هل تلقيت تطعيمات ضد أمراض معينة؟</label>
+                            <select id="hasVaccinations" class="select-field" required>
+                                <option value="" selected disabled>اختر الإجابة</option>
+                                <option value="no">لا</option>
+                                <option value="yes">نعم</option>
+                            </select>
+                            <div id="hasVaccinationsError" class="error-message">هذا الحقل مطلوب</div>
+                        </div>
+                        
+                        <div class="input-group" id="vaccinationDetailsGroup" style="display: none;">
+                            <label for="vaccinationDetails" class="input-label">تفاصيل التطعيمات</label>
+                            <textarea id="vaccinationDetails" class="input-field" placeholder="مثال: تطعيم ضد كوفيد-19 (جرعتين)، تطعيم الإنفلونزا الموسمية 2023"></textarea>
+                            <div id="vaccinationDetailsError" class="error-message">الرجاء إدخال تفاصيل التطعيمات</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Phone Numbers -->
+                <div class="data-card">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i class="fas fa-phone-alt"></i>
+                            أرقام الهواتف للطوارئ
+                        </h3>
+                        <span class="card-required">مطلوب</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="input-group">
+                            <label for="phone1" class="input-label">رقم الهاتف الأول</label>
+                            <input type="tel" id="phone1" class="input-field" placeholder="مثال: 01001234567" required>
+                            <div id="phone1Error" class="error-message">الرجاء إدخال رقم هاتف صحيح (يبدأ بـ 01 ويتكون من 11 رقمًا)</div>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="phone1Owner" class="input-label">صاحب الرقم الأول</label>
+                            <input type="text" id="phone1Owner" class="input-field" placeholder="مثال: أحمد محمد (الابن)" required>
+                            <div id="phone1OwnerError" class="error-message">الرجاء إدخال اسم صاحب الرقم</div>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="phone2" class="input-label">رقم الهاتف الثاني</label>
+                            <input type="tel" id="phone2" class="input-field" placeholder="مثال: 01007654321">
+                            <div id="phone2Error" class="error-message">الرجاء إدخال رقم هاتف صحيح (يبدأ بـ 01 ويتكون من 11 رقمًا)</div>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="phone2Owner" class="input-label">صاحب الرقم الثاني</label>
+                            <input type="text" id="phone2Owner" class="input-field" placeholder="مثال: سميرة أحمد (الزوجة)">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Other Problems -->
+                <div class="data-card">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i class="fas fa-question-circle"></i>
+                            مشاكل أخرى
+                        </h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="input-group">
+                            <label for="otherProblems" class="input-label">هل تعاني من أي مشاكل أخرى؟ (نفسية أو مرضية)</label>
+                            <select id="otherProblems" class="select-field" required>
+                                <option value="" selected disabled>اختر الإجابة</option>
+                                <option value="no">لا</option>
+                                <option value="yes">نعم</option>
+                            </select>
+                            <div id="otherProblemsError" class="error-message">هذا الحقل مطلوب</div>
+                        </div>
+                        
+                        <div class="input-group" id="otherProblemsDetailsGroup" style="display: none;">
+                            <label for="otherProblemsDetails" class="input-label">تفاصيل المشاكل الأخرى</label>
+                            <textarea id="otherProblemsDetails" class="input-field" placeholder="مثال: أعاني من نوبات قلق متكررة، لدي مشكلة في النوم"></textarea>
+                            <div id="otherProblemsDetailsError" class="error-message">الرجاء إدخال تفاصيل المشاكل</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Privacy Notice -->
+            <div class="privacy-notice">
+                <i class="fas fa-lock"></i> نحرص على خصوصية بياناتك. سيتم استخدام هذه المعلومات للأغراض الطبية الطارئة فقط.
+            </div>
+            
+            <!-- Submit Button -->
+            <div class="submit-section">
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    <i class="fas fa-save"></i>
+                    حفظ البيانات
+                </button>
+            </div>
+        </form>
+        
+        <footer class="app-footer">
+            <p>© 2023 نظام منقذك -O. جميع الحقوق محفوظة.</p>
+        </footer>
+    </div>
+    
+    <script src="./JS/script.js"></script>
+    
+</body>
+</html>
